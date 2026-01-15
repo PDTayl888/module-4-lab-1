@@ -8,23 +8,27 @@ function formatFullName(firstName, lastName) {
     return fullName;
 }
 
-const answerName = formatFullName("", "boBarry");
-console.log(answerName);
-console.log("TEST TEST")
+const answerName = formatFullName("Gary", "boBarry");
+console.log("FULL NAME : ", answerName);
+let totalCost;
 
-function calculateTotalCost(price, quantity, taxRate, discount) {
+function calculateTotalCost(price, quantity, taxRate, percentageDiscount) {
     if (isNaN(price) || isNaN(quantity) || isNaN(taxRate)) {
         return "**Invalid input**"
     }
     
     if (typeof discount === 'number') {
-        const totalCost = ((price * quantity) * (1 + taxRate)) - ((discount / 100) * price)
+        totalCost = ((price * quantity) * (1 + taxRate)) - ((percentageDiscount / 100) * price)
     } else {
-        const totalCost = (price * quantity) * (1 + taxRate);
+        totalCost = (price * quantity) * (1 + taxRate);
     }
     return totalCost;
 }
 
+console.log("CALCULATE COST : ", calculateTotalCost(10, 1, .5, 50));
+console.log("CALCULATE COST : ", calculateTotalCost(3, 50, .02, 75));
+console.log("CALCULATE COST : ", calculateTotalCost(100, 0, 1, 100));
+console.log("CALCULATE COST : ", calculateTotalCost(2, 10, 0, 20));
 
 function checkEligibility(isEmployed, age) {
     if (isEmployed && age > 18) {
@@ -36,7 +40,9 @@ function checkEligibility(isEmployed, age) {
     }
 }
 
-
-const answerPrice = calculateTotalCost(1,1,10);
-console.log("TEST"," TEST ", "TEST")
-console.log("price: " + answerPrice);
+console.log("CHECK ELIGIBILITY : ", checkEligibility(true, 22));
+console.log("CHECK ELIGIBILITY : ", checkEligibility(true, 10));
+console.log("CHECK ELIGIBILITY : ", checkEligibility(false, 22));
+console.log("CHECK ELIGIBILITY : ", checkEligibility(false, 10));
+console.log("CHECK ELIGIBILITY : ", checkEligibility(true, 18));
+console.log("CHECK ELIGIBILITY : ", checkEligibility(false, 18));
